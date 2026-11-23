@@ -1,0 +1,11 @@
+/*! Themeasy Lite 1.1.4 | Minified. Readable source: https://github.com/themeasy/themeasy-lite (assets/css/modules/lightbox.min.css) */
+/*!
+ * Themeasy — Lightbox Module CSS
+ *
+ * Custom overrides and enhancements for GLightbox.
+ *
+ * @author Themeasy
+ * @link https://themeasy.co
+ * @since 1.0.0
+ */
+.glightbox{cursor:pointer}.goverlay{background:color-mix(in srgb, var(--tms-black-color) 95%, transparent)}.glightbox-clean .gclose,.glightbox-clean .gnext,.glightbox-clean .gprev{color:var(--tms-white-color);background:0 0}.glightbox-clean .gclose:hover,.glightbox-clean .gnext:hover,.glightbox-clean .gprev:hover{background:color-mix(in srgb, var(--tms-black-color) 100%, transparent)}

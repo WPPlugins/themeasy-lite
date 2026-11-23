@@ -1,0 +1,12 @@
+/*! Themeasy Lite 1.1.4 | Minified. Readable source: https://github.com/themeasy/themeasy-lite (assets/css/accessibility.min.css) */
+/*!
+ * Themeasy — Accessibility CSS
+ *
+ * Reduced-motion preferences and print-optimized styles for the plugin.
+ * Loaded last in the plugin cascade to override all other plugin styles.
+ *
+ * @author Themeasy
+ * @link https://themeasy.co
+ * @since 1.0.0
+ */
+@media (prefers-reduced-motion:reduce){:root{--tms-transition-fast:0s;--tms-transition-base:0s;--tms-transition-medium:0s;--tms-transition-slow:0s;--tms-hover-duration:0s;--tms-hover-duration-fast:0s}*,:before,:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.goverlay,.gslide-media,.gcss,.collapsing,.fade,.modal.fade .modal-dialog{transition:none!important}}@media (prefers-contrast:more){.tms-button:disabled,.tms-form .form-check-input[disabled]~.form-check-label,.tms-form .form-check-input:disabled~.form-check-label,.tms-custom-select__option.is-disabled,.tms-select__option.is-disabled{opacity:.8!important}.tms-button:focus-visible{outline-offset:2px;outline:3px solid var(--tms-heading-color)!important;box-shadow:none!important}.tms-form input:focus-visible{outline-offset:2px;outline:3px solid var(--tms-heading-color)!important;box-shadow:none!important}.tms-form select:focus-visible{outline-offset:2px;outline:3px solid var(--tms-heading-color)!important;box-shadow:none!important}.tms-form textarea:focus-visible{outline-offset:2px;outline:3px solid var(--tms-heading-color)!important;box-shadow:none!important}.modal-backdrop.show,.offcanvas-backdrop.show{opacity:.7!important}}@media print{*,:before,:after{box-shadow:none!important;text-shadow:none!important;transition:none!important;animation:none!important}.glightbox-container{display:none!important}}

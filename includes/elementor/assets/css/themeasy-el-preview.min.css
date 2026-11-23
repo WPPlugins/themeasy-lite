@@ -1,0 +1,12 @@
+/*! Themeasy Lite 1.1.4 | Minified. Readable source: https://github.com/themeasy/themeasy-lite (includes/elementor/assets/css/themeasy-el-preview.min.css) */
+/*!
+ * Themeasy — Elementor Preview (Canvas)
+ *
+ * Styles injected into the Elementor preview iframe to adjust the editing
+ * canvas for Themeasy's own elements.
+ *
+ * @author Themeasy
+ * @link https://themeasy.co
+ * @since 1.0.0
+ */
+.elementor-editor-active .elementor-add-section-area-button.themeasy-library-add-button{padding:10px}.elementor-editor-active .elementor-add-section-area-button.themeasy-library-add-button:hover{color:#5b60d8}
