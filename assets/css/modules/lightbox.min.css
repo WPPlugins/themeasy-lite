@@ -1,4 +1,4 @@
-/*! Themeasy Lite 1.1.4 | Minified. Readable source: https://github.com/themeasy/themeasy-lite (assets/css/modules/lightbox.min.css) */
+/*! Themeasy Lite 1.3.0 | Minified. Readable source: https://github.com/themeasy/themeasy-lite (assets/css/modules/lightbox.min.css) */
 /*!
  * Themeasy — Lightbox Module CSS
  *
@@ -8,4 +8,4 @@
  * @link https://themeasy.co
  * @since 1.0.0
  */
-.glightbox{cursor:pointer}.goverlay{background:color-mix(in srgb, var(--tms-black-color) 95%, transparent)}.glightbox-clean .gclose,.glightbox-clean .gnext,.glightbox-clean .gprev{color:var(--tms-white-color);background:0 0}.glightbox-clean .gclose:hover,.glightbox-clean .gnext:hover,.glightbox-clean .gprev:hover{background:color-mix(in srgb, var(--tms-black-color) 100%, transparent)}
+.glightbox{cursor:pointer}.goverlay{background:color-mix(in srgb, var(--tms-black-color) 95%, transparent)}.glightbox-clean .gclose,.glightbox-clean .gnext,.glightbox-clean .gprev{color:var(--tms-white-color);background:0 0}.glightbox-clean .gclose:hover,.glightbox-clean .gnext:hover,.glightbox-clean .gprev:hover{background:color-mix(in srgb, var(--tms-black-color) 100%, transparent)}.plyr__control{padding:calc(.7 * var(--plyr-control-spacing,10px));color:inherit;border-radius:var(--plyr-control-radius,4px);background:0 0;border:0;transition:all .1s ease-in-out}.plyr__control--overlaid{padding:calc(1.5 * var(--plyr-control-spacing,10px));color:var(--plyr-video-control-color,#fff);background:var(--plyr-video-control-background-hover,var(--plyr-color-main,#00b2ff));border-radius:100%;transition:all .3s}.plyr .plyr__control:where(:focus:not(.plyr__control--overlaid)){color:inherit;background-color:#0000}.plyr .plyr__control:where(:focus-visible){box-shadow:none}.plyr .plyr__control--overlaid:where(:focus){color:var(--plyr-video-control-color,#fff);background:var(--plyr-video-control-background-hover,var(--plyr-color-main,#00b2ff))}.glightbox-container .gbtn{padding:revert;transition:revert}.glightbox-container .gbtn:focus-visible{outline:revert;outline-offset:revert;box-shadow:none}
