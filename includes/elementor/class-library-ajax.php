@@ -69,6 +69,9 @@ class Library_Ajax {
     'categories' => '/categories',
     'tags' => '/tags',
     'stats' => '/stats',
+    // The pre-built websites (backstage 1.2.12); an older backstage answers
+    // 404 and the panel shows no Pre-Built Websites tab.
+    'websites' => '/websites',
   ];
 
   /**
@@ -82,6 +85,7 @@ class Library_Ajax {
     'categories' => HOUR_IN_SECONDS,
     'tags' => HOUR_IN_SECONDS,
     'stats' => 15 * MINUTE_IN_SECONDS,
+    'websites' => 15 * MINUTE_IN_SECONDS,
   ];
 
   /**
@@ -115,7 +119,7 @@ class Library_Ajax {
   }
 
   /**
-   * Proxy a read-only catalog request (templates/categories/tags/stats).
+   * Proxy a read-only catalog request (templates/categories/tags/stats/websites).
    *
    * @return void
    */
@@ -136,6 +140,12 @@ class Library_Ajax {
 
     $query = ( 'templates' === $resource ) ? $this->read_templates_query() : [];
     $result = $this->fetch_cached( $resource, self::RESOURCES[$resource], $query );
+
+    // A backstage older than 1.2.12 has no /websites route: it has no site to
+    // list either, so the panel reads an empty list instead of an error.
+    if ( 'websites' === $resource && !$result['ok'] && 404 === ( $result['status'] ?? 0 ) ) {
+      $result = ['ok' => true, 'code' => '', 'message' => '', 'data' => ['items' => [], 'total' => 0]];
+    }
 
     // Theme-bundled templates (local JSON, zero cloud dependency) ride along
     // the remote catalog — and keep the panel working when the backstage is
@@ -343,6 +353,12 @@ class Library_Ajax {
 
     if ( !empty( $_POST['tier_counts'] ) ) {
       $query['tier_counts'] = 1;
+    }
+
+    // The pages of one pre-built website, in menu order (backstage 1.2.11).
+    $website = isset( $_POST['website'] ) ? sanitize_title( wp_unslash( $_POST['website'] ) ) : '';
+    if ( '' !== $website ) {
+      $query['website'] = $website;
     }
 
     $query['page'] = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;

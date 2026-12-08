@@ -22,6 +22,19 @@ defined( 'ABSPATH' ) || exit;
 
 if ( !function_exists( 'themeasy_fs' ) ) {
   /**
+   * The pricing page the SDK's links open, before the themeasy/upgrade_url filter,
+   * which has the last word. The helpers load after this file: a link built before
+   * them stays plain.
+   *
+   * @return string
+   */
+  function themeasy_sdk_pricing_url(): string {
+    $url = 'https://themeasy.co/pricing';
+
+    return function_exists( 'themeasy_tagged_url' ) ? themeasy_tagged_url( $url, 'sdk-pricing' ) : $url;
+  }
+
+  /**
    * Boots the embedded Freemius SDK once and returns the shared instance.
    *
    * @return Freemius
@@ -72,7 +85,7 @@ if ( !function_exists( 'themeasy_fs' ) ) {
            *
            * @param string $url The pricing page on the Themeasy site.
            */
-          return (string) apply_filters( 'themeasy/upgrade_url', 'https://themeasy.co/pricing' );
+          return (string) apply_filters( 'themeasy/upgrade_url', themeasy_sdk_pricing_url() );
         }
       );
 

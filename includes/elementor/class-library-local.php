@@ -122,8 +122,9 @@ class Library_Local {
 
     $tag = isset( $query['tag'] ) ? (string) $query['tag'] : '';
 
-    // Local templates carry no tags, so an active tag filter matches none.
-    $local = ( '' === $tag )
+    // Local templates carry no tags and belong to no pre-built website, so an
+    // active tag or website filter matches none.
+    $local = ( '' === $tag && empty( $query['website'] ) )
       ? $this->items(
         isset( $query['category'] ) ? (string) $query['category'] : '',
         isset( $query['search'] ) ? (string) $query['search'] : ''

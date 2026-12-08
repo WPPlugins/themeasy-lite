@@ -3,9 +3,9 @@
 Contributors: themeasy
 Tags: elementor addons, elementor widgets, elementor templates, elementor blocks, elementor kit
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -180,6 +180,17 @@ Plyr, (C) Sam Potts — https://github.com/sampotts/plyr
 
 == Changelog ==
 
+= 1.3.2 — 2026-12-08 =
+* Headline: a gradient outline or picture-filled title keeps the descenders of its last line (g, p, y) on tight line heights, and so does a gradient, outline or picture title that has a margin set on the text.
+* One request for a review appears on the Themeasy page after two weeks of use. "Leave a review", "I already did" and "Dismiss" all end it for good.
+* Tested with WordPress 7.2.
+
+= 1.3.1 — 2026-12-07 =
+* Headline: a gradient title keeps the descenders of its last line (g, p, y) on tight line heights.
+* Code Terminal: the mouse wheel over a terminal scrolls the page again.
+* Themeasy Library: a Pre-Built Websites tab in the editor groups whole sites (Home, About, Services, Contact) and opens each one's pages in menu order.
+* Links from the plugin to themeasy.co carry a fixed source tag (utm_source=themeasy-lite) and nothing about your site.
+
 = 1.3.0 — 2026-11-24 =
 * FAQ Accordion: a long question wraps on themes that keep button text on one line, such as Hello Elementor.
 * On themes that style every button, such as Hello Elementor, the buttons of Code Terminal, Table of Contents, Audio Player, Hotspot Image, Social Share Row, Comparison Table, Image Accordion and the video lightbox keep their own look.
@@ -233,6 +244,9 @@ Plyr, (C) Sam Potts — https://github.com/sampotts/plyr
 * Stability and efficiency improvements following a comprehensive code audit.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Adds a Pre-Built Websites tab to the Library, keeps the tails of g, p and y in gradient headlines, and is tested with WordPress 7.2.
 
 = 1.3.0 =
 17 new free widgets, 35 in all, and a simpler Themeasy page.

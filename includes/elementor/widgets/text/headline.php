@@ -82,7 +82,7 @@ class Headline extends Widget_Base {
   }
 
   public function get_custom_help_url() {
-    return 'https://hub.themeasy.co/docs';
+    return themeasy_tagged_url( 'https://hub.themeasy.co/docs', 'widget-help' );
   }
 
   public function get_categories() {
@@ -1077,6 +1077,9 @@ class Headline extends Widget_Base {
               'size_units' => ['px', '%', 'rem'],
               'selectors' => [
                 '{{WRAPPER}} .tms-headline__title-1' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                // A gradient, outline or picture fill keeps the room for its descenders (see
+                // .tms-text-style--descender-room): the bottom margin gives that room back.
+                '{{WRAPPER}} .tms-headline__title-1.tms-text-style--descender-room' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} calc({{BOTTOM}}{{UNIT}} - 0.25em) {{LEFT}}{{UNIT}};',
               ],
               'condition' => [
                 // Vertical margin is inert on an inline box, so the control only
@@ -1334,6 +1337,9 @@ class Headline extends Widget_Base {
               'size_units' => ['px', '%', 'rem'],
               'selectors' => [
                 '{{WRAPPER}} .tms-headline__title-2' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                // A gradient, outline or picture fill keeps the room for its descenders (see
+                // .tms-text-style--descender-room): the bottom margin gives that room back.
+                '{{WRAPPER}} .tms-headline__title-2.tms-text-style--descender-room' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} calc({{BOTTOM}}{{UNIT}} - 0.25em) {{LEFT}}{{UNIT}};',
               ],
               'condition' => [
                 // Vertical margin is inert on an inline box, so the control only
@@ -1591,6 +1597,9 @@ class Headline extends Widget_Base {
               'size_units' => ['px', '%', 'rem'],
               'selectors' => [
                 '{{WRAPPER}} .tms-headline__title-3' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                // A gradient, outline or picture fill keeps the room for its descenders (see
+                // .tms-text-style--descender-room): the bottom margin gives that room back.
+                '{{WRAPPER}} .tms-headline__title-3.tms-text-style--descender-room' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} calc({{BOTTOM}}{{UNIT}} - 0.25em) {{LEFT}}{{UNIT}};',
               ],
               'condition' => [
                 // Vertical margin is inert on an inline box, so the control only
@@ -2193,6 +2202,12 @@ class Headline extends Widget_Base {
             $icon_class,
           ];
 
+          // The gradient, the gradient outline and the masked picture are all painted by clipping
+          // the background to the text, inside a box a tight leading makes shorter than the glyphs.
+          if ( in_array( $text_style, ['gradient', 'gradient-outline', 'masked-image'], true ) ) {
+            $part_classes[] = 'tms-text-style--descender-room';
+          }
+
           if ( $has_icon ) {
             if ( 'beside' === $title_icon_placement ) {
               $part_classes[] = 'tms-headline__title--icon-beside';
@@ -2445,6 +2460,11 @@ class Headline extends Widget_Base {
             textStyle ? 'tms-text-style--' + textStyle : '',
             iconClass
           ];
+
+          // Mirror render(): room for the descenders of a clipped fill.
+          if ( [ 'gradient', 'gradient-outline', 'masked-image' ].indexOf( textStyle ) !== -1 ) {
+            partClasses.push( 'tms-text-style--descender-room' );
+          }
 
           if ( hasIcon ) {
             if ( titleIconPlacement === 'beside' ) {

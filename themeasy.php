@@ -3,7 +3,7 @@
  * Plugin Name:        Themeasy Addons for Elementor – Elementor Widgets, Blocks & Templates Kit
  * Plugin URI:         https://themeasy.co/features/
  * Description:        Free Elementor content widgets and design controls that work with any WordPress theme.
- * Version:            1.3.0
+ * Version:            1.3.2
  * Requires at least:  6.8
  * Requires PHP:       7.4
  * Requires Plugins:   elementor

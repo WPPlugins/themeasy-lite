@@ -33,16 +33,6 @@ class Welcome_Page {
   /** The Template Library's templates, for the hero button of this page. */
   protected const TEMPLATES_URL = 'https://library.themeasy.co/templates/';
 
-  /**
-   * The fixed tags of this page's external links: never the site, the user, the
-   * version or anything else about the install.
-   */
-  protected const LINK_TAGS = [
-    'utm_source' => 'themeasy-lite',
-    'utm_medium' => 'plugin',
-    'utm_campaign' => 'lite-admin',
-  ];
-
   /** The checkout a locked template of the library's panel opens. */
   protected const CHECKOUT_URLS = [
     'pro' => 'https://checkout.freemius.com/bundle/31981/plan/52465/',
@@ -71,6 +61,10 @@ class Welcome_Page {
   public static function init(): void {
     add_action( 'admin_menu', [__CLASS__, 'register_menu'] );
     add_action( 'admin_enqueue_scripts', [__CLASS__, 'enqueue_assets'] );
+
+    // One request for a review, after fourteen days. Nothing else hooks it.
+    require_once __DIR__ . '/class-rating-notice.php';
+    Rating_Notice::init();
   }
 
   /**
@@ -84,14 +78,15 @@ class Welcome_Page {
   }
 
   /**
-   * An external link of this page with its fixed tags and the slot it sits in.
+   * An external link of this page with the plugin's fixed tags (see
+   * themeasy_tagged_url()) and the slot it sits in.
    *
    * @param string $url  The plain URL.
    * @param string $slot Where the link sits on the page.
    * @return string
    */
   protected static function tagged_url( string $url, string $slot ): string {
-    return add_query_arg( array_merge( self::LINK_TAGS, ['utm_content' => $slot] ), $url );
+    return themeasy_tagged_url( $url, $slot );
   }
 
   /**

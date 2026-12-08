@@ -46,6 +46,10 @@ function themeasy_uninstall_cleanup(): void {
 function themeasy_uninstall_site(): void {
   global $wpdb;
 
+  // The Free build's rating notice keeps its clock and its answer in this option (admin/class-rating-notice.php):
+  // it leaves nothing behind.
+  delete_option( 'themeasy_rating_notice' );
+
   // Every transient of the plugin is a cache, a lock or a one-time notice, and
   // some carry a version or a hash in their name: by prefix, as
   // themeasy_flush_editor_svg_library_cache() does. A persistent object cache

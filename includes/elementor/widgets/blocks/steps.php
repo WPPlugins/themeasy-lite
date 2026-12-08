@@ -38,7 +38,7 @@ class Steps extends Widget_Base {
   }
 
   public function get_custom_help_url() {
-    return 'https://hub.themeasy.co/docs';
+    return themeasy_tagged_url( 'https://hub.themeasy.co/docs', 'widget-help' );
   }
 
   public function get_categories() {

@@ -145,12 +145,30 @@ class Library_Panel {
       // Where the button of a `pro` card goes: the card shows locked.
       'upgradeUrl' => esc_url_raw( Welcome_Page::checkout_url( 'pro' ) ),
       'catalogUrl' => esc_url_raw( $catalog_url ),
+      // The query of the two kinds of Preview link: fixed tags, or none when the
+      // catalog is filtered to another host. The checkout above reads no such tag.
+      'linkTags' => [
+        'template' => $this->link_tags( $catalog_url, 'editor-library-preview' ),
+        'website' => $this->link_tags( $catalog_url, 'editor-library-website' ),
+      ],
       // The tier the panel opens on.
       'defaultTier' => 'free',
       'i18n' => $this->strings(),
     ];
 
     return $data;
+  }
+
+  /**
+   * The query themeasy_tagged_url() gives an address, for the links the modal
+   * builds itself.
+   *
+   * @param string $url  The base of those links.
+   * @param string $slot Where they sit.
+   * @return string
+   */
+  private function link_tags( string $url, string $slot ): string {
+    return (string) wp_parse_url( themeasy_tagged_url( strtok( $url, '?#' ), $slot ), PHP_URL_QUERY );
   }
 
   /**
@@ -222,6 +240,28 @@ class Library_Panel {
       'pageOf' => esc_html__( 'Page %1$s of %2$s', 'themeasy-lite' ),
       'results' => esc_html__( 'templates', 'themeasy-lite' ),
       'resultsOne' => esc_html__( 'template', 'themeasy-lite' ),
+      // The Pre-Built Websites tab: whole sites whose pages are templates, each
+      // with the site's header and footer inside it.
+      'websites' => esc_html__( 'Pre-Built Websites', 'themeasy-lite' ),
+      'allWebsites' => esc_html__( 'All websites', 'themeasy-lite' ),
+      'websitesEmpty' => esc_html__( 'No website matches your search.', 'themeasy-lite' ),
+      'websiteResults' => esc_html__( 'websites', 'themeasy-lite' ),
+      'websiteResultsOne' => esc_html__( 'website', 'themeasy-lite' ),
+      'viewPages' => esc_html__( 'View pages', 'themeasy-lite' ),
+      /* translators: %1$s: number of pages of a pre-built website. */
+      'websitePages' => esc_html__( '%1$s pages', 'themeasy-lite' ),
+      'websitePagesOne' => esc_html__( '1 page', 'themeasy-lite' ),
+      // How to put an open site together, said above its pages.
+      /* translators: %1$s: the site's pages and their addresses, e.g. "Home at /, About at /about/". */
+      'websiteSteps' => esc_html__(
+        'Insert each page into its own WordPress page, at the address the menu links to: %1$s.',
+        'themeasy-lite'
+      ),
+      /* translators: 1: a page's menu label (Home, About), 2: its address on the site (/about/). */
+      'websitePageAt' => esc_html__( '%1$s at %2$s', 'themeasy-lite' ),
+      /* translators: %1$s: the menu label of the site's home page (Home). */
+      'websiteHomepage' => esc_html__( 'Make %1$s the homepage in Settings → Reading.', 'themeasy-lite' ),
+      'websiteCanvas' => esc_html__( 'Each insert sets the Elementor Canvas layout.', 'themeasy-lite' ),
     ];
   }
 }

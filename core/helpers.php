@@ -23,6 +23,40 @@ function themeasy_get_asset_version(): string {
   return defined( 'THEMEASY_VER' ) ? THEMEASY_VER : '1.0.0';
 }
 
+/**
+ * An address of a Themeasy site with the fixed tags that say which link of the
+ * plugin opened it.
+ *
+ * Fixed words only: never the site, the user, the version or anything else about
+ * the install (wordpress.org guideline 7, tests/outbound-links-drift.php). Any
+ * other host (a filtered catalog, the hosted checkout, which reads no such tag)
+ * and an address that already names its source come back as they were.
+ *
+ * @param string $url  The plain address.
+ * @param string $slot Where the link sits, a fixed word of the code.
+ * @return string
+ */
+function themeasy_tagged_url( string $url, string $slot ): string {
+  $host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+
+  if ( 'themeasy.co' !== $host && '.themeasy.co' !== substr( $host, -12 ) ) {
+    return $url;
+  }
+
+  if ( false !== strpos( $url, 'utm_' ) ) {
+    return $url;
+  }
+
+  $tags = [
+    'utm_source' => 'themeasy-lite',
+    'utm_medium' => 'plugin',
+    'utm_campaign' => 'lite-admin',
+    'utm_content' => $slot,
+  ];
+
+  return add_query_arg( $tags, $url );
+}
+
 // ==============================
 // UI & HTML HELPERS
 // ==============================
